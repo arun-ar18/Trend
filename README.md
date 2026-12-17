@@ -91,3 +91,5 @@ No build process is required
 No package.json is needed
 
 Automated CI/CD testing with Jenkins.
+
+Automated CI/CD deployment tested using Jenkins and AWS EKS.
