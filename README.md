@@ -113,3 +113,55 @@ Project Outcomes
 Author
 
 GitHub: https://github.com/arun-ar18
+
+Project Screenshots
+
+The following screenshots demonstrate the implementation, deployment, CI/CD automation, and monitoring of the Trend application.
+
+1. GitHub Repository
+
+![GitHub Repository](screenshots/1.%20GitHub-Repository.png)
+
+2. Docker Hub – Image Tags
+
+![Docker Hub Image Tags](screenshots/2.%20DockerHub-Image-Tags.png)
+
+3. Jenkins – Pipeline Stages
+
+![Jenkins Pipeline Stages](screenshots/3.%20Jenkins-Pipeline-Stages.png)
+
+4. Jenkins – Build Verification
+
+Build Verification – Screenshot 1**
+
+![Jenkins Build Verification](<screenshots/4.1 Jenkins build verification.png>)
+
+Build Verification – Screenshot 2**
+
+![Jenkins Build Verification](<screenshots/4.2 Jenkins build verification.png>)
+
+5. GitHub Webhook Integration
+
+![GitHub Webhook Success](screenshots/5.%20GitHub-Webhook-Success.png)
+
+6. AWS EKS – Cluster and Worker Nodes
+
+![AWS EKS Cluster](<screenshots/6. AWS-EKS-Cluster-Nodes.png>)
+
+7. AWS LoadBalancer Details
+
+![Trend LoadBalancer](<screenshots/7. Trend LoadBalancer details.png>)
+
+8. Grafana – Kubernetes Monitoring Dashboard
+
+Dashboard Overview – Screenshot 1
+
+![Grafana Dashboard](<screenshots/8.1 Grafana dashboard.png>)
+
+Dashboard Overview – Screenshot 2
+
+![Grafana Dashboard](<screenshots/8.2 Grafana dashboard.png>)
+
+9. Live Trend Application
+
+![Live Trend Application](<screenshots/9. Live Trend Application.png>)
