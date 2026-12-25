@@ -1,95 +1,115 @@
-DevOps Practice Project – Dist Directory
+AWS DevOps Implementation – Trend Application
 
-This repository contains the production-ready build files (dist folder) for DevOps practice and deployment exercises.
+Project Overview
 
-It is intentionally structured to help learners focus on CI/CD pipelines, hosting, containerization, and infrastructure setup rather than application development.
+This project demonstrates an end-to-end DevOps implementation for deploying the Trend React application using Docker, Jenkins, AWS, Kubernetes, Terraform, Prometheus and Grafana.
 
-📁 What This Repository Contains
+The application is containerized using Docker, deployed to Amazon EKS, and automated through a Jenkins CI/CD pipeline integrated with GitHub.
 
-dist/ – Compiled and production-ready static files
+Technology Stack
 
-HTML
+| Category | Tools |
+|---|---|
+| Version Control | Git, GitHub |
+| Containerization | Docker, Docker Hub |
+| CI/CD | Jenkins, GitHub Webhooks |
+| Cloud Platform | AWS |
+| Infrastructure | Terraform |
+| Container Orchestration | Amazon EKS, Kubernetes |
+| Monitoring | Prometheus, Grafana |
+| Metrics | Metrics Server |
 
-CSS
+Application Deployment
 
-JavaScript
+- Created a Docker image using Nginx Alpine.
+- Copied production-ready files from the `dist/` directory into the Nginx web server.
+- Published Docker images to Docker Hub.
+- Deployed the application to Amazon EKS.
+- Configured Kubernetes Deployment and LoadBalancer Service.
+- Configured two application replicas.
 
-Assets (images, fonts, etc.)
+CI/CD Pipeline – Jenkins
 
-These files are ready to deploy to:
+The Jenkins declarative pipeline automates the following stages:
 
-Web servers (Nginx / Apache)
+1. Checkout source code from GitHub.
+2. Build Docker image.
+3. Authenticate with Docker Hub using Jenkins credentials.
+4. Push Docker images to Docker Hub.
+5. Update AWS EKS kubeconfig.
+6. Deploy the latest build to Kubernetes.
+7. Verify the Kubernetes deployment and rollout status.
 
-Cloud platforms (AWS S3, Azure Blob, GCP Storage)
+GitHub Webhooks trigger Jenkins automatically when changes are pushed to the repository.
 
-Containerized environments (Docker + Nginx)
+AWS Infrastructure
 
-Kubernetes clusters
+- AWS EC2 instance hosting Jenkins.
+- Amazon EKS cluster: `trend-eks-cluster`.
+- AWS Region: `eu-north-1`.
+- Two worker nodes.
+- Terraform used for infrastructure provisioning.
+- IAM role-based AWS access.
 
-CI/CD pipeline demonstrations
+Kubernetes Deployment
 
-🎯 Purpose of This Repository
+Kubernetes resources used:
 
-This repository is designed for:
+- Deployment: `trend-deployment`
+- Service: `trend-service`
+- Replicas: 2
+- Container image: `arunar86/trend-app`
 
-DevOps beginners
+The application is exposed through an AWS LoadBalancer.
 
-CI/CD practice
+Monitoring – Prometheus and Grafana
 
-Deployment pipeline testing
+Prometheus and Grafana were deployed to the Kubernetes cluster using Helm.
 
-Docker & Kubernetes deployment exercises
+Metrics Server was also configured to provide Kubernetes resource utilization metrics.
 
-Web server configuration practice
+Grafana Dashboard
 
-Reverse proxy and load balancer setup
+Dashboard name: Trend Kubernetes Monitoring Dashboard
 
-The goal is to simulate real-world deployment scenarios using already built application files.
+The dashboard contains five monitoring panels:
 
-❓ Why is there NO package.json?
+1. Kubernetes Node CPU Usage (%)
+2. Kubernetes Node Memory Usage (%)
+3. Kubernetes Running Pods
+4. Trend Application Pod CPU Usage
+5. Trend Application Pod Memory Usage
 
-You may notice that this repository does not include:
+Prometheus collects metrics from Kubernetes nodes and application containers. Grafana visualizes these metrics through monitoring dashboards.
 
-package.json
+Monitoring Architecture
 
-node_modules
+Kubernetes Cluster → Prometheus → Grafana Dashboard
 
-Source code (src/)
+Metrics Server provides additional Kubernetes CPU and memory utilization information through the Metrics API.
 
-Build tools configuration
+Deployment Verification
 
-✅ Reason:
+The following commands were used to verify the deployment:
 
-This repository only contains the final production build output (dist), not the development source code.
+```bash
+kubectl get nodes
+kubectl get deployments
+kubectl get pods
+kubectl get services
+kubectl top nodes
+kubectl top pods -A
+```
 
-In a typical project:
+Project Outcomes
 
-Developers write source code.
+- Automated Docker image building and publishing.
+- Implemented Jenkins CI/CD with GitHub Webhook integration.
+- Successfully deployed the Trend application to AWS EKS.
+- Configured Kubernetes application replicas and LoadBalancer access.
+- Implemented Prometheus and Grafana monitoring.
+- Created a five-panel Kubernetes monitoring dashboard.
 
-The project is built using tools like:
+Author
 
-Node.js
-
-Webpack
-
-Vite
-
-React (or other frameworks)
-
-A dist/ folder is generated.
-
-Only the production build is deployed to servers.
-
-This repository represents step 4 only.
-
-Since this is already the compiled output:
-
-No dependencies are required
-
-No build process is required
-
-No package.json is needed
-
-Automated CI/CD testing with Jenkins.
-
-Automated CI/CD deployment tested using Jenkins and AWS EKS.
+GitHub: https://github.com/arun-ar18
